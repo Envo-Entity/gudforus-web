@@ -49,10 +49,13 @@ of Pro, annual plan" / **Claim 80% off on iPhone →** / no-code-needed line / "
 |---|---|
 | `/email/black_friday/black_friday_1.jpg` — hero | 1200×1281, ~104 KB |
 | `/email/black_friday/black_friday_2.jpg` — closing | 1200×567, ~41 KB |
+| `/email/black_friday/blueberry_happy.png` — mascot, arms up, transparent | 640×591, ~285 KB |
+| `/email/black_friday/blueberry_neutral.png` — mascot, straight face, transparent | 628×640, ~201 KB |
 
 Set in the app's fonts (DM Serif Display, Outfit) and rendered from HTML with headless
 Chromium (kit: `gud-for-us-app/email-campaigns/black-friday/art/`). The mascots are the
-founder's transparent renders. Corners are exactly `#F0EFEA`, so the slices stack with no
+founder's transparent renders, also published as transparent PNGs (above) for reuse
+in other emails and pages. The JPEG slices' corners are exactly `#F0EFEA`, so the slices stack with no
 seams. **They must be live on gudforus.com before any send.**
 
 ## Audience (`queue.sql`)
