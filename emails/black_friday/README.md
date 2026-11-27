@@ -32,8 +32,8 @@ a blueberry).
   (offer values are constants at its top; head and footer copied from `new_look`). Embedded
   in `shared/email-templates.ts` as `BLACK_FRIDAY_TEMPLATE`, rendered by
   `renderBlackFridayEmail`.
-- **Subject**: `It's not Black Friday. It's Blueberry Friday.`
-- **Preheader**: `80% off a year of Gud For Us Pro. One tap on your iPhone, no code needed.`
+- **Subject**: `Black Friday: 80% off Gud For Us Pro`
+- **Preheader**: `Well, Blueberry Friday. Look what our blueberry talked us into.`
 - **Variables**: `{{name}}` (intro), `{{unsubscribe_url}}` (footer).
 - **Email type**: `black_friday`, gated on `newsletter_enabled` (it's an offer).
 

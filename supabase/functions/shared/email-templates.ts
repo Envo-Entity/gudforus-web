@@ -1436,11 +1436,11 @@ const BLACK_FRIDAY_TEMPLATE = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Tran
     <!-- The slices carry their own #F0EFEA ground, so ask clients not to recolour the page in dark mode. -->
     <meta name="color-scheme" content="light only" />
     <meta name="supported-color-schemes" content="light only" />
-    <title>Blueberry Friday</title>
+    <title>Black Friday: 80% off Gud For Us Pro</title>
 
     <!--
     CAMPAIGN: black_friday  (built by gud-for-us-app/email-campaigns/black-friday/build.py)
-    Subject:   It's not Black Friday. It's Blueberry Friday.   (see COPY.md)
+    Subject:   Black Friday: 80% off Gud For Us Pro   (see COPY.md)
     Preheader: below, in the hidden div.
 
     TEMPLATE VARIABLES
@@ -1504,7 +1504,7 @@ const BLACK_FRIDAY_TEMPLATE = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Tran
 
     <!-- Preheader (Hidden Preview Text) -->
     <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F0EFEA;opacity:0;">
-        80% off a year of Gud For Us Pro. One tap on your iPhone, no code needed.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+        Well, Blueberry Friday. Look what our blueberry talked us into.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
     </div>
 
     <!-- Outer Wrapper -->
@@ -1803,7 +1803,7 @@ export function renderBlackFridayEmail(
 ): { subject: string; html: string } {
   return {
     // No {{name}} in the subject (it falls back to the email's local part without a display name).
-    subject: "It's not Black Friday. It's Blueberry Friday.",
+    subject: "Black Friday: 80% off Gud For Us Pro",
     html: BLACK_FRIDAY_TEMPLATE
       .replace(/\{\{name\}\}/g, firstName)
       .replace(/\{\{unsubscribe_url\}\}/g, unsubscribeUrl),
