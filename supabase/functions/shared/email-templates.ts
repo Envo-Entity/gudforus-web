@@ -1419,3 +1419,393 @@ export function renderNewLookEmail(
       .replace(/\{\{unsubscribe_url\}\}/g, unsubscribeUrl),
   };
 }
+
+// ─── Black Friday 2026 "Blueberry Friday" (iOS App Store offer code) ─────────
+// Source: emails/black_friday/email.html (built by gud-for-us-app/email-campaigns/black-friday/build.py).
+// Images: https://gudforus.com/email/black_friday/black_friday_{1,2}.jpg (public/email/black_friday/).
+// Every link opens Apple's redeem page for the custom code BLACKFRIDAY80 (80% off the first
+// year of yearly_v2). iPhone only; the code can't be typed in, so the email never shows it.
+
+const BLACK_FRIDAY_TEMPLATE = `<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Transitional//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-transitional.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:v="urn:schemas-microsoft-com:vml" xmlns:o="urn:schemas-microsoft-com:office:office" lang="en">
+<head>
+    <meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="x-apple-disable-message-reformatting" />
+    <!-- The slices carry their own #F0EFEA ground, so ask clients not to recolour the page in dark mode. -->
+    <meta name="color-scheme" content="light only" />
+    <meta name="supported-color-schemes" content="light only" />
+    <title>Blueberry Friday</title>
+
+    <!--
+    CAMPAIGN: black_friday  (built by gud-for-us-app/email-campaigns/black-friday/build.py)
+    Subject:   It's not Black Friday. It's Blueberry Friday.   (see COPY.md)
+    Preheader: below, in the hidden div.
+
+    TEMPLATE VARIABLES
+    {{name}}            -> first name (intro line)
+    {{unsubscribe_url}} -> signed one-click unsubscribe link
+
+    OFFER: App Store offer code BLACKFRIDAY80 on yearly_v2 (80% off the first year), ends Tuesday, 1 December
+    in the copy (Apple expiry 3 Dec 2026). Every button and image opens Apple's redeem page
+    with the code applied; it only works on iPhone / iPad. Audience: iOS-only free users.
+    IMAGES: https://gudforus.com/email/black_friday/black_friday_N.jpg (web repo public/email/black_friday/).
+    -->
+
+    <!--[if mso]>
+    <noscript>
+        <xml>
+            <o:OfficeDocumentSettings>
+                <o:AllowPNG/>
+                <o:PixelsPerInch>96</o:PixelsPerInch>
+            </o:OfficeDocumentSettings>
+        </xml>
+    </noscript>
+    <![endif]-->
+
+    <!-- DM Serif Display = the new look's display face. Falls back to Georgia where web fonts aren't supported (Gmail, Outlook). -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous" />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600&display=swap" rel="stylesheet" type="text/css" />
+
+    <style type="text/css">
+        :root { color-scheme: light only; supported-color-schemes: light only; }
+
+        /* Apple Link Detection Fix */
+        a[x-apple-data-detectors],
+        u + #body a,
+        #MessageViewBody a {
+            color: inherit !important;
+            text-decoration: none !important;
+            font-size: inherit !important;
+            font-family: inherit !important;
+            font-weight: inherit !important;
+            line-height: inherit !important;
+        }
+
+        /* Mobile Responsive Rules */
+        @media screen and (max-width: 600px) {
+            .email-container { width: 100% !important; }
+            .header-cell { padding-left: 24px !important; padding-right: 24px !important; }
+            .text-cell { padding-left: 28px !important; padding-right: 28px !important; }
+            .cta-heading { font-size: 28px !important; }
+            .offer-heading { font-size: 27px !important; }
+            .cta-btn { padding-left: 14px !important; padding-right: 14px !important; font-size: 16px !important; white-space: nowrap !important; }
+            .cta-btn-cell { display: block !important; width: 100% !important; padding: 0 0 12px 0 !important; }
+            .cta-btn { display: block !important; text-align: center !important; }
+            .footer-cell { padding-top: 32px !important; padding-bottom: 32px !important; padding-left: 24px !important; padding-right: 24px !important; }
+            .store-badge-cell { display: block !important; width: 100% !important; padding-right: 0 !important; }
+            .store-badge { display: block !important; width: 100% !important; margin-bottom: 10px !important; }
+        }
+    </style>
+</head>
+<body id="body" style="margin:0;padding:0;background-color:#F0EFEA;-webkit-text-size-adjust:none;text-size-adjust:none;">
+
+    <!-- Preheader (Hidden Preview Text) -->
+    <div style="display:none;max-height:0;overflow:hidden;mso-hide:all;font-size:1px;line-height:1px;color:#F0EFEA;opacity:0;">
+        80% off a year of Gud For Us Pro. One tap on your iPhone, no code needed.&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;&nbsp;&zwnj;
+    </div>
+
+    <!-- Outer Wrapper -->
+    <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#F0EFEA" style="border-collapse:collapse !important;background-color:#F0EFEA;">
+        <tr>
+            <td align="center">
+
+                <!-- Inner Container -->
+                <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="600" bgcolor="#F0EFEA" class="email-container" style="border-collapse:collapse !important;width:600px;background-color:#F0EFEA;">
+
+                    <!-- Header Section -->
+                    <tr>
+                        <td align="center" class="header-cell" style="padding:40px 40px 0 40px;background-color:#F0EFEA;">
+                            <a href="https://gudforus.com" target="_blank" style="text-decoration:none;display:inline-block;">
+                                <img
+                                    src="https://gudforus.com/gud-green.png"
+                                    alt="Gud"
+                                    width="216"
+                                    style="display:block;border:0;width:216px;height:auto;-ms-interpolation-mode:bicubic;"
+                                />
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- Image 1: slices/black_friday_1.jpg (1200 x 1281); tapping it redeems the code -->
+                    <tr>
+                        <td align="center" style="padding:0;background-color:#F0EFEA;font-size:0;line-height:0;">
+                            <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6755870992&amp;code=BLACKFRIDAY80" target="_blank" style="display:block;width:100%;text-decoration:none;line-height:0;font-size:0;">
+                                <img
+                                    src="https://gudforus.com/email/black_friday/black_friday_1.jpg"
+                                    alt="It&rsquo;s not Black Friday, it&rsquo;s Blueberry Friday: our Black Friday deal on Gud For Us Pro. Same honest answers, a much friendlier price. Our blueberry, arms up: Boop me for 80% off! Tap me, I&rsquo;m the button."
+                                    width="600"
+                                    style="display:block;border:0;width:100%;max-width:600px;height:auto;-ms-interpolation-mode:bicubic;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.3;color:#1C1C1A;"
+                                />
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- HTML 1: Intro -->
+                    <tr>
+                        <td align="left" class="text-cell" style="padding:28px 56px 28px 56px;background-color:#F0EFEA;">
+                            <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:16px;font-weight:400;color:#1C1C1A;line-height:1.6;">
+                                Hi {{name}}, everyone&rsquo;s shouting about Black Friday. Our blueberry had a better idea: <strong style="font-weight:600;">80% off a year of Gud For Us Pro</strong>, so every label you scan comes with the full story.
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- HTML 2: Offer card. The button carries the code; no code is shown (it can only be redeemed by link). -->
+                    <tr>
+                        <td align="center" class="text-cell" style="padding:0 40px 40px 40px;background-color:#F0EFEA;">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" bgcolor="#FFFFFF" style="border-collapse:separate !important;background-color:#FFFFFF;border-radius:20px;">
+                                <tr>
+                                    <td align="center" style="padding:32px 28px 28px 28px;">
+                                        <p class="offer-heading" style="margin:0;padding:0;font-family:'DM Serif Display',Georgia,'Times New Roman',Times,serif;font-size:40px;font-weight:400;color:#1C1C1A;letter-spacing:-0.6px;line-height:1.1;">
+                                            80% off Gud For Us Pro
+                                        </p>
+                                        <p style="margin:8px 0 22px 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:15px;font-weight:400;color:#66655C;line-height:1.5;">
+                                            Your first year of Pro, annual plan
+                                        </p>
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;margin:0 auto;">
+                                <tr>
+                                    <td align="center" bgcolor="#4A6C48" style="border-radius:12px;background-color:#4A6C48;">
+                                        <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6755870992&amp;code=BLACKFRIDAY80" target="_blank" class="cta-btn" style="display:inline-block;padding:17px 34px;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:17px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px;line-height:1.2;">
+                                            <span style="color:#ffffff;">Claim 80% off on iPhone &rarr;</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                                        <p style="margin:18px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#1C1C1A;line-height:1.6;">
+                                            Open this on your iPhone and tap the button. The App Store opens with the discount already applied. No code needed.
+                                        </p>
+                                        <p style="margin:10px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:600;color:#1C1C1A;line-height:1.5;">
+                                            Ends Tuesday, 1 December.
+                                        </p>
+                                        <p style="margin:14px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;color:#66655C;line-height:1.5;">
+                                            Annual plan only. 80% off your first year, then the regular price. Cancel anytime in your iPhone settings.
+                                        </p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- HTML 3: What Pro gets you (features as listed in emails/pro_50_off) -->
+                    <tr>
+                        <td align="left" class="text-cell" style="padding:0 56px 8px 56px;background-color:#F0EFEA;">
+                            <p style="margin:0 0 20px 0;padding:0;font-family:'DM Serif Display',Georgia,'Times New Roman',Times,serif;font-size:28px;font-weight:400;color:#1C1C1A;letter-spacing:-0.3px;line-height:1.2;">
+                                What Pro gets you
+                            </p>
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse !important;">
+                                <tr>
+                                    <td valign="top" width="40" style="padding:0 0 18px 0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;">
+                                            <tr><td align="center" valign="middle" width="28" height="28" bgcolor="#E8F1EA" style="width:28px;height:28px;border-radius:14px;background-color:#E8F1EA;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#276B3C;line-height:28px;">&#10003;</td></tr>
+                                        </table>
+                                    </td>
+                                    <td valign="top" style="padding:0 0 18px 0;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;color:#1C1C1A;line-height:1.4;">Unlimited scans</p>
+                                        <p style="margin:2px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#66655C;line-height:1.5;">Scan as much as you like, no 10-scan limit.</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign="top" width="40" style="padding:0 0 18px 0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;">
+                                            <tr><td align="center" valign="middle" width="28" height="28" bgcolor="#E8F1EA" style="width:28px;height:28px;border-radius:14px;background-color:#E8F1EA;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#276B3C;line-height:28px;">&#10003;</td></tr>
+                                        </table>
+                                    </td>
+                                    <td valign="top" style="padding:0 0 18px 0;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;color:#1C1C1A;line-height:1.4;">Personal health match</p>
+                                        <p style="margin:2px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#66655C;line-height:1.5;">Checked against your allergies and conditions.</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign="top" width="40" style="padding:0 0 18px 0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;">
+                                            <tr><td align="center" valign="middle" width="28" height="28" bgcolor="#E8F1EA" style="width:28px;height:28px;border-radius:14px;background-color:#E8F1EA;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#276B3C;line-height:28px;">&#10003;</td></tr>
+                                        </table>
+                                    </td>
+                                    <td valign="top" style="padding:0 0 18px 0;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;color:#1C1C1A;line-height:1.4;">Healthier alternatives</p>
+                                        <p style="margin:2px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#66655C;line-height:1.5;">A better pick, right on the shelf.</p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td valign="top" width="40" style="padding:0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;">
+                                            <tr><td align="center" valign="middle" width="28" height="28" bgcolor="#E8F1EA" style="width:28px;height:28px;border-radius:14px;background-color:#E8F1EA;font-family:Arial,Helvetica,sans-serif;font-size:15px;font-weight:700;color:#276B3C;line-height:28px;">&#10003;</td></tr>
+                                        </table>
+                                    </td>
+                                    <td valign="top" style="padding:0;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:16px;font-weight:600;color:#1C1C1A;line-height:1.4;">Every ingredient explained</p>
+                                        <p style="margin:2px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:14px;font-weight:400;color:#66655C;line-height:1.5;">Additives decoded in plain words.</p>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                    <!-- Image 2: slices/black_friday_2.jpg (1200 x 567); tapping it redeems the code -->
+                    <tr>
+                        <td align="center" style="padding:0;background-color:#F0EFEA;font-size:0;line-height:0;">
+                            <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6755870992&amp;code=BLACKFRIDAY80" target="_blank" style="display:block;width:100%;text-decoration:none;line-height:0;font-size:0;">
+                                <img
+                                    src="https://gudforus.com/email/black_friday/black_friday_2.jpg"
+                                    alt="Serious face. Seriously 80% off. Our blueberry, keeping a very straight face."
+                                    width="600"
+                                    style="display:block;border:0;width:100%;max-width:600px;height:auto;-ms-interpolation-mode:bicubic;font-family:Georgia,'Times New Roman',serif;font-size:22px;line-height:1.3;color:#1C1C1A;"
+                                />
+                            </a>
+                        </td>
+                    </tr>
+
+                    <!-- HTML 4: Closing CTA -->
+                    <tr>
+                        <td align="center" class="text-cell" style="padding:28px 56px 52px 56px;background-color:#F0EFEA;">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:separate !important;margin:0 auto;">
+                                <tr>
+                                    <td align="center" bgcolor="#4A6C48" style="border-radius:12px;background-color:#4A6C48;">
+                                        <a href="https://apps.apple.com/redeem?ctx=offercodes&amp;id=6755870992&amp;code=BLACKFRIDAY80" target="_blank" class="cta-btn" style="display:inline-block;padding:17px 34px;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:17px;font-weight:600;color:#ffffff;text-decoration:none;border-radius:12px;line-height:1.2;">
+                                            <span style="color:#ffffff;">Claim 80% off on iPhone &rarr;</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                            <p style="margin:16px 0 0 0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:13px;font-weight:400;color:#66655C;line-height:1.5;">
+                                iPhone only &middot; ends Tuesday, 1 December
+                            </p>
+                        </td>
+                    </tr>
+
+                    <!-- Footer (identical to the other campaigns) -->
+                    <tr>
+                        <td align="left" bgcolor="#1c2b14" class="footer-cell" style="padding:40px 40px 40px 40px;">
+                            <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse !important;">
+
+                                <!-- App Badges -->
+                                <tr>
+                                    <td align="left" style="padding-bottom:20px;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:11px;font-weight:500;color:#6b8f52;text-transform:uppercase;letter-spacing:2px;line-height:1.2;">
+                                            DOWNLOAD THE APP
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" style="border-collapse:collapse !important;">
+                                            <tr>
+                                                <td class="store-badge-cell" align="left" style="padding-right:6px;">
+                                                    <a href="https://apps.apple.com/in/app/gud-for-us-clean-food-ai/id6755870992" target="_blank" class="store-badge" style="display:inline-block;text-decoration:none;line-height:0;font-size:0;">
+                                                        <img src="https://gudforus.com/email/appstore.svg" alt="Download on the App Store" width="120" height="40" style="display:block;border:0;width:120px;height:40px;-ms-interpolation-mode:bicubic;" />
+                                                    </a>
+                                                </td>
+                                                <td class="store-badge-cell" align="left">
+                                                    <a href="https://play.google.com/store/apps/details?id=com.app.gudforus&hl=en_IN" target="_blank" class="store-badge" style="display:inline-block;text-decoration:none;line-height:0;font-size:0;">
+                                                        <img src="https://gudforus.com/email/playstore.svg" alt="Get it on Google Play" width="120" height="40" style="display:block;border:0;width:120px;height:40px;-ms-interpolation-mode:bicubic;" />
+                                                    </a>
+                                                </td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- Divider -->
+                                <tr>
+                                    <td style="padding:28px 0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse !important;">
+                                            <tr>
+                                                <td style="border-top:1px solid #2e4421;"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- Blog Links -->
+                                <tr>
+                                    <td align="left" style="padding-bottom:14px;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:11px;font-weight:500;color:#6b8f52;text-transform:uppercase;letter-spacing:2px;line-height:1.2;">
+                                            FROM OUR BLOG
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" style="padding-bottom:8px;">
+                                        <a href="https://gudforus.com/blog/why-ingredient-lists-are-hard-to-understand" target="_blank" style="font-family:'Inter',Arial,Helvetica,sans-serif;font-size:13px;font-weight:400;color:#f5f0e8;text-decoration:underline;text-underline-offset:3px;line-height:1.5;">
+                                            <span style="color:#f5f0e8;">Why Ingredient Lists Are Hard to Understand &rarr;</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" style="padding-bottom:8px;">
+                                        <a href="https://gudforus.com/blog/allergy-ingredient-checker" target="_blank" style="font-family:'Inter',Arial,Helvetica,sans-serif;font-size:13px;font-weight:400;color:#f5f0e8;text-decoration:underline;text-underline-offset:3px;line-height:1.5;">
+                                            <span style="color:#f5f0e8;">How to Check if a Product Is Safe for Your Allergy &rarr;</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left">
+                                        <a href="https://gudforus.com/blog/blueberries-superfood" target="_blank" style="font-family:'Inter',Arial,Helvetica,sans-serif;font-size:13px;font-weight:400;color:#f5f0e8;text-decoration:underline;text-underline-offset:3px;line-height:1.5;">
+                                            <span style="color:#f5f0e8;">Blueberries: The Superfood You Don't Have to Try Hard to Eat &rarr;</span>
+                                        </a>
+                                    </td>
+                                </tr>
+
+                                <!-- Divider -->
+                                <tr>
+                                    <td style="padding:28px 0;">
+                                        <table role="presentation" border="0" cellpadding="0" cellspacing="0" width="100%" style="border-collapse:collapse !important;">
+                                            <tr>
+                                                <td style="border-top:1px solid #2e4421;"></td>
+                                            </tr>
+                                        </table>
+                                    </td>
+                                </tr>
+
+                                <!-- Wordmark, Tagline, Unsubscribe -->
+                                <tr>
+                                    <td align="left">
+                                        <a href="https://gudforus.com" target="_blank" style="font-family:'Inter',Arial,Helvetica,sans-serif;font-size:22px;font-weight:700;color:#f5f0e8;text-decoration:none;letter-spacing:-0.3px;line-height:1.2;">
+                                            gudforus.com
+                                        </a>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" style="padding-top:12px;padding-bottom:24px;">
+                                        <p style="margin:0;padding:0;font-family:'Inter',Arial,Helvetica,sans-serif;font-size:12px;font-weight:400;color:#4a6e35;line-height:1.5;">
+                                            Shop smarter. Eat better. Feel good.
+                                        </p>
+                                    </td>
+                                </tr>
+                                <tr>
+                                    <td align="left">
+                                        <a href="{{unsubscribe_url}}" target="_blank" style="font-family:'Inter',Arial,Helvetica,sans-serif;font-size:11px;font-weight:400;color:#f5f0e8;text-decoration:underline;text-underline-offset:2px;letter-spacing:0.3px;">
+                                            <span style="color:#f5f0e8;">Unsubscribe from these emails</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                            </table>
+                        </td>
+                    </tr>
+
+                </table>
+                <!-- End Inner Container -->
+
+            </td>
+        </tr>
+    </table>
+    <!-- End Outer Wrapper -->
+
+</body>
+</html>
+`;
+
+export function renderBlackFridayEmail(
+  firstName: string,
+  unsubscribeUrl: string,
+): { subject: string; html: string } {
+  return {
+    // No {{name}} in the subject (it falls back to the email's local part without a display name).
+    subject: "It's not Black Friday. It's Blueberry Friday.",
+    html: BLACK_FRIDAY_TEMPLATE
+      .replace(/\{\{name\}\}/g, firstName)
+      .replace(/\{\{unsubscribe_url\}\}/g, unsubscribeUrl),
+  };
+}

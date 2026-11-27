@@ -227,7 +227,7 @@ Preference per email type (`isEligibleAppUser`):
 | Preference column | Email types |
 |---|---|
 | `welcome_email_enabled` | `welcome` |
-| `newsletter_enabled` | `newsletter`, `pro_50_off` (offers, marketing) |
+| `newsletter_enabled` | `newsletter`, `pro_50_off`, `black_friday` (offers, marketing) |
 | `product_updates_enabled` | `product_updates`, `others_in_health_profile`, `new_look` (product news) |
 
 Pick the preference by what the email is: an offer or promotion → `newsletter_enabled`;
@@ -287,3 +287,4 @@ Recurring/automated emails (e.g. a profile-incomplete nudge) use a separate
 | `emails/others_in_health_profile/` | `others_in_health_profile` | `product_updates_enabled` | Scheduled by its own function |
 | `emails/pro_50_off/` | `pro_50_off` | `newsletter_enabled` | One-off, sent 2–10 Nov 2026 (670) |
 | `emails/new_look/` | `new_look` | `product_updates_enabled` | Season 2 redesign; variants `lapsed` / `active` picked at send time |
+| `emails/black_friday/` | `black_friday` | `newsletter_enabled` | Black Friday 2026, iOS-only App Store offer code (redeem link only) |

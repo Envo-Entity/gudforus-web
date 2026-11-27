@@ -34,6 +34,7 @@ import {
   renderOthersInHealthProfileEmail,
   renderPro50OffEmail,
   renderNewLookEmail,
+  renderBlackFridayEmail,
   type NewLookVariant,
 } from "../shared/email-templates.ts";
 import { buildUnsubscribeUrl } from "../shared/email-utils.ts";
@@ -148,6 +149,7 @@ function isEligibleAppUser(emailType: string, prefs: EmailPrefs | undefined): bo
   if (emailType === "others_in_health_profile" && !prefs.product_updates_enabled) return false;
   if (emailType === "pro_50_off" && !prefs.newsletter_enabled) return false;
   if (emailType === "new_look" && !prefs.product_updates_enabled) return false;
+  if (emailType === "black_friday" && !prefs.newsletter_enabled) return false;
   return true;
 }
 
@@ -266,6 +268,20 @@ async function buildEmail(
 
     case "new_look": {
       const { subject, html } = renderNewLookEmail(firstName, unsubscribeUrl, newLookVariant);
+      return {
+        from: FROM_ADDRESS,
+        to: [row.recipient],
+        subject,
+        html,
+        headers: {
+          "List-Unsubscribe": `<${unsubscribeUrl}>, <mailto:unsubscribe@gudforus.com?subject=unsubscribe>`,
+          "List-Unsubscribe-Post": "List-Unsubscribe=One-Click",
+        },
+      };
+    }
+
+    case "black_friday": {
+      const { subject, html } = renderBlackFridayEmail(firstName, unsubscribeUrl);
       return {
         from: FROM_ADDRESS,
         to: [row.recipient],
